@@ -1,0 +1,30 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "tele-care-52aac",
+          "appId": "1:444737965125:android:8caa64b7836c1f2bcbe72c",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "tele-care-52aac",
+          "configurations": {
+            "android": "1:444737965125:android:8caa64b7836c1f2bcbe72c",
+            "ios": "1:444737965125:ios:4a450a93e7872183cbe72c",
+            "web": "1:444737965125:web:019032f6bcb6b793cbe72c"
+          }
+        }
+      }
+    }
+  }
+}

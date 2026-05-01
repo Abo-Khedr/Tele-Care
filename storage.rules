@@ -1,0 +1,42 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // User Profile Avatars
+    match /avatars/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId);
+    }
+    
+    // Legacy support for file extensions in avatar paths
+    match /avatars/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(fileName.split('\\.')[0]); 
+    }
+
+    // Chat Attachments (Images, PDFs, etc.)
+    match /chats/{chatId}/{fileName} {
+      // Ideally check Firestore if the user is a participant in {chatId}
+      allow read, write: if isSignedIn(); 
+    }
+
+    // Private Medical Records / Doctor Proofs
+    match /doctor_documents/{userId}/{fileName} {
+      allow read, write: if isOwner(userId);
+    }
+    
+    // Support Ticket Attachments
+    match /support_tickets/{ticketId}/{fileName} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}

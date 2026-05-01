@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "444737965125",
+    "project_id": "tele-care-52aac",
+    "storage_bucket": "tele-care-52aac.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:444737965125:android:8caa64b7836c1f2bcbe72c",
+        "android_client_info": {
+          "package_name": "com.example.tele_care"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2yDm3sBm-o5v-esMTk0ktgaW8UMF8-t4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
